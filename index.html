@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обучение по 115‑ФЗ для сотрудника банка</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2a37;
+      --muted: #5f6b7a;
+      --accent: #1f6a5a;
+      --accent-soft: #e7f3f0;
+      --border: #dbe4ee;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0d48a;
+      --danger-bg: #fff5f5;
+      --danger-border: #f2caca;
+      --danger-text: #8a2f2f;
+      --ok-bg: #f2faf7;
+      --ok-border: #cfe7de;
+      --ok-text: #1f5f52;
+      --shadow: 0 2px 8px rgba(31, 42, 55, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 18px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 36px;
+      line-height: 1.25;
+      color: #163b34;
+    }
+    .lead {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: var(--text);
+      max-width: 760px;
+    }
+    .sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+    .note {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 0 0 26px;
+      font-size: 16px;
+    }
+    .note strong { color: #6a5300; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn-start {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      font-size: 20px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      box-shadow: 0 2px 6px rgba(31, 106, 90, 0.25);
+    }
+    .btn-start:hover { background: #185447; }
+    .btn-start:focus, .nav-btn:focus, .menu-card:focus, .option-btn:focus, .quiz-action:focus, .reset-btn:focus, .link-btn:focus {
+      outline: 3px solid #a9d9cf;
+      outline-offset: 2px;
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+    .section-title {
+      font-size: 26px;
+      margin: 0 0 8px;
+      color: #163b34;
+    }
+    .section-lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .menu-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, transform 0.05s ease;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card:hover { border-color: #8fc7ba; }
+    .menu-card.active {
+      border-color: var(--accent);
+      background: #fbfffe;
+    }
+    .menu-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+    .menu-card h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.3;
+      color: #163b34;
+    }
+    .menu-card p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .menu-tag {
+      margin-top: auto;
+      padding-top: 14px;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 28px;
+      box-shadow: var(--shadow);
+      min-height: 160px;
+    }
+    .panel[hidden] { display: none !important; }
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      color: #163b34;
+    }
+    .panel-intro {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    /* Cards */
+    .card-shell {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fbfcfd;
+      padding: 24px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .card-counter {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .card-topic {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.3;
+      color: #163b34;
+    }
+    .card-seen {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #5f7a72;
+      min-height: 22px;
+    }
+    .card-seen.marked { color: #1f6a5a; font-weight: 600; }
+    .card-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 18px;
+      margin-bottom: 14px;
+    }
+    .card-block:last-child { margin-bottom: 0; }
+    .card-block h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-block p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .block-situation h3 { color: #2f4a67; }
+    .block-situation .badge { background: #edf3f8; color: #2f4a67; }
+    .block-notice h3 { color: #6a5300; }
+    .block-notice .badge { background: #fff6d8; color: #7a5f00; }
+    .block-do { background: var(--ok-bg); border-color: var(--ok-border); }
+    .block-do h3 { color: var(--ok-text); }
+    .block-do .badge { background: #dff1ea; color: #1f5f52; }
+    .block-dont { background: var(--danger-bg); border-color: var(--danger-border); }
+    .block-dont h3 { color: var(--danger-text); }
+    .block-dont .badge { background: #fbe3e3; color: #8a2f2f; }
+
+    .card-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: #fff;
+      color: var(--accent);
+      border: 2px solid #b9d9d2;
+      padding: 12px 22px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      min-width: 140px;
+    }
+    .nav-btn:hover:not(:disabled) { background: #f4fbf9; border-color: #8fc7ba; }
+    .nav-btn:disabled {
+      color: #98a5b3;
+      border-color: #dbe4ee;
+      background: #f7f9fb;
+      cursor: default;
+    }
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .nav-btn.primary:hover:not(:disabled) { background: #185447; }
+    .nav-progress {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+      text-align: center;
+      flex: 1;
+      min-width: 140px;
+    }
+    .dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d3dce6;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .dot.active { background: var(--accent); transform: scale(1.2); }
+    .dot.seen { background: #9bcfc0; }
+    .dot.active.seen { background: var(--accent); }
+    .dot:hover { background: #8fc7ba; }
+    .dot:focus { outline: 2px solid #a9d9cf; outline-offset: 2px; }
+
+    /* Quiz */
+    .quiz-shell {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fbfcfd;
+      padding: 24px;
+    }
+    .quiz-counter {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .quiz-question {
+      margin: 0 0 20px;
+      font-size: 22px;
+      line-height: 1.4;
+      color: #163b34;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .option-btn:hover:not(:disabled) { border-color: #8fc7ba; background: #f9fdfc; }
+    .option-btn.selected { border-color: var(--accent); background: #f4fbf9; }
+    .option-btn.correct { border-color: #5aa88f; background: #eff9f5; }
+    .option-btn.wrong { border-color: #e3a8a8; background: #fff7f7; }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #eef3f7;
+      color: #425466;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .option-letter { background: #dff1ea; color: var(--accent); }
+    .option-btn.correct .option-letter { background: #d7efe6; color: #1f5f52; }
+    .option-btn.wrong .option-letter { background: #f7dfdf; color: #8a2f2f; }
+    .quiz-feedback {
+      min-height: 56px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .quiz-feedback.empty { background: transparent; padding: 0; min-height: 0; margin-bottom: 8px; }
+    .quiz-feedback.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: #1f5f52; }
+    .quiz-feedback.bad { background: #fff8f0; border: 1px solid #f2dfbf; color: #7a4b00; }
+    .quiz-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .quiz-action {
+      background: var(--accent);
+      color: #fff;
+      border: 2px solid var(--accent);
+      padding: 14px 24px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-action:hover:not(:disabled) { background: #185447; }
+    .quiz-action:disabled {
+      background: #cfd8e1;
+      border-color: #cfd8e1;
+      color: #6b7785;
+      cursor: default;
+    }
+    .quiz-action.secondary {
+      background: #fff;
+      color: var(--accent);
+      border-color: #b9d9d2;
+    }
+    .quiz-action.secondary:hover { background: #f4fbf9; }
+    .quiz-progress {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Quiz result */
+    .result-box {
+      text-align: center;
+      padding: 30px 20px 10px;
+    }
+    .result-score {
+      font-size: 44px;
+      font-weight: 800;
+      color: #163b34;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+    .result-score span { color: var(--accent); }
+    .result-title {
+      font-size: 26px;
+      margin: 0 0 14px;
+      color: #163b34;
+    }
+    .result-text {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Progress */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .progress-card {
+      background: #fbfcfd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .progress-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #163b34;
+    }
+    .progress-big {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+    .progress-big.muted { color: #7a8a99; font-size: 28px; }
+    .progress-detail {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .progress-status {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .status-done { background: #e7f3f0; color: #1f6a5a; }
+    .status-part { background: #fff6d8; color: #7a5f00; }
+    .status-none { background: #eef2f6; color: #5f6b7a; }
+    .progress-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+      margin-bottom: 18px;
+    }
+    .link-btn {
+      background: #fff;
+      color: var(--accent);
+      border: 2px solid #b9d9d2;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .link-btn:hover { background: #f4fbf9; }
+    .reset-btn {
+      background: #fff;
+      color: #8a3a3a;
+      border: 2px solid #e8caca;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .reset-btn:hover { background: #fff7f7; }
+    .save-note {
+      background: #f4f8fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+    .save-note strong { color: #425466; }
+
+    .placeholder {
+      display: inline-block;
+      background: #f0f5f9;
+      color: #526170;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+    @media (max-width: 800px) {
+      .menu { grid-template-columns: 1fr; }
+      .progress-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+      .lead { font-size: 18px; }
+      .hero { padding: 28px 22px; }
+      .panel { padding: 22px 18px; }
+      .card-shell, .quiz-shell { padding: 18px 16px; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 17px; }
+      h1 { font-size: 26px; }
+      .btn-start { width: 100%; text-align: center; }
+      .card-nav { flex-direction: column; align-items: stretch; }
+      .nav-btn { width: 100%; }
+      .nav-progress { order: -1; }
+      .quiz-action { width: 100%; }
+      .link-btn, .reset-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <p class="eyebrow">Учебная страница</p>
+      <h1>Обучение по 115‑ФЗ для сотрудника банка</h1>
+      <p class="lead">Короткие карточки и проверка знаний, чтобы в рабочей ситуации спокойно понять, что делать.</p>
+      <p class="sub">115‑ФЗ — это закон, который помогает банку замечать подозрительные деньги и не помогать преступникам. Здесь всё объяснено простыми словами и занимает немного времени.</p>
+
+      <div class="note" role="note">
+        <strong>Важно:</strong> это учебный материал, а не внутренняя инструкция вашего банка. В спорной или необычной ситуации действуйте по правилам своего банка и обращайтесь к ответственному сотруднику.
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-start" id="startBtn">Начать</button>
+        <p class="hint">Занимает 5–10 минут за один раз. Можно вернуться позже.</p>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="menu-title">
+        <h2 class="section-title" id="menu-title">Выберите раздел</h2>
+        <p class="section-lead">Нажмите на нужный раздел. Кнопка «Начать» откроет карточки — с них удобно начать.</p>
+
+        <div class="menu" id="menu">
+          <button type="button" class="menu-card active" data-target="cards" aria-pressed="true">
+            <div class="menu-icon" aria-hidden="true">1</div>
+            <h3>Карточки ситуаций</h3>
+            <p>Короткие рабочие ситуации: что заметить и как правильно поступить.</p>
+            <span class="menu-tag">С чего начать</span>
+          </button>
+
+          <button type="button" class="menu-card" data-target="test" aria-pressed="false">
+            <div class="menu-icon" aria-hidden="true">2</div>
+            <h3>Мини-тест</h3>
+            <p>Несколько вопросов, чтобы проверить себя после карточек.</p>
+            <span class="menu-tag">Проверка знаний</span>
+          </button>
+
+          <button type="button" class="menu-card" data-target="progress" aria-pressed="false">
+            <div class="menu-icon" aria-hidden="true">3</div>
+            <h3>Мой прогресс</h3>
+            <p>Отметка, что уже пройдено, чтобы продолжить с нужного места.</p>
+            <span class="menu-tag">Ваши отметки</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Раздел: Карточки -->
+      <section class="panel" id="panel-cards" aria-labelledby="cards-title">
+        <h2 id="cards-title">Карточки ситуаций</h2>
+        <p class="panel-intro">Читайте карточку, подумайте, как бы вы поступили, и сравните с подсказкой. В конце каждой карточки есть простой следующий шаг.</p>
+
+        <div class="card-shell" aria-live="polite">
+          <div class="card-top">
+            <p class="card-counter" id="cardCounter">Карточка 1 из 10</p>
+            <p class="card-topic">Тема: рабочие ситуации по 115‑ФЗ</p>
+          </div>
+
+          <h3 class="card-title" id="cardTitle"></h3>
+          <p class="card-seen" id="cardSeenStatus"></p>
+
+          <div class="card-block block-situation">
+            <h3><span class="badge">1</span> Ситуация</h3>
+            <p id="cardSituation"></p>
+          </div>
+
+          <div class="card-block block-notice">
+            <h3><span class="badge">2</span> Что заметить</h3>
+            <p id="cardNotice"></p>
+          </div>
+
+          <div class="card-block block-do">
+            <h3><span class="badge">3</span> Что делать</h3>
+            <p id="cardDo"></p>
+          </div>
+
+          <div class="card-block block-dont">
+            <h3><span class="badge">!</span> Чего не делать</h3>
+            <p id="cardDont"></p>
+          </div>
+
+          <div class="card-nav">
+            <button type="button" class="nav-btn" id="prevCardBtn">← Назад</button>
+            <p class="nav-progress" id="navProgress">Используйте кнопки, чтобы листать карточки</p>
+            <button type="button" class="nav-btn primary" id="nextCardBtn">Дальше →</button>
+          </div>
+
+          <div class="dots" id="dots" aria-label="Переход к карточке"></div>
+        </div>
+
+        <p class="note" style="margin-top: 20px; margin-bottom: 0;">
+          <strong>Помните:</strong> если сомневаетесь, действуйте по правилам своего банка и сообщите ответственному сотруднику. Этот материал не заменяет закон и не заменяет внутренние правила банка.
+        </p>
+      </section>
+
+      <!-- Раздел: Мини-тест -->
+      <section class="panel" id="panel-test" aria-labelledby="test-title" hidden>
+        <h2 id="test-title">Мини-тест</h2>
+        <p class="panel-intro">Проверьте себя по ситуациям из карточек. Выберите один ответ на каждый вопрос — в конце вы увидите результат.</p>
+
+        <div class="quiz-shell" id="quizShell">
+          <div id="quizQuestionArea">
+            <p class="quiz-counter" id="quizCounter">Вопрос 1 из 6</p>
+            <h3 class="quiz-question" id="quizQuestion"></h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback empty" id="quizFeedback" aria-live="polite"></div>
+            <div class="quiz-actions">
+              <button type="button" class="quiz-action" id="quizCheckBtn" disabled>Проверить ответ</button>
+              <button type="button" class="quiz-action secondary" id="quizNextBtn" hidden>Следующий вопрос</button>
+            </div>
+            <p class="quiz-progress" id="quizProgress">Отвечайте спокойно — это просто проверка для себя.</p>
+          </div>
+
+          <div id="quizResultArea" hidden>
+            <div class="result-box">
+              <p class="result-score"><span id="resultScore">0</span> из <span id="resultTotal">6</span></p>
+              <h3 class="result-title" id="resultTitle"></h3>
+              <p class="result-text" id="resultText"></p>
+              <div class="result-actions">
+                <button type="button" class="quiz-action" id="quizRestartBtn">Пройти ещё раз</button>
+                <button type="button" class="quiz-action secondary" id="quizToCardsBtn">Вернуться к карточкам</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Раздел: Прогресс -->
+      <section class="panel" id="panel-progress" aria-labelledby="progress-title" hidden>
+        <h2 id="progress-title">Мой прогресс</h2>
+        <p class="panel-intro">Здесь видно, что вы уже посмотрели и как прошли тест. Так удобно продолжить с того места, где остановились.</p>
+
+        <div class="progress-grid">
+          <div class="progress-card">
+            <h3>Карточки</h3>
+            <p class="progress-big" id="progressCardsCount">0 из 10</p>
+            <p class="progress-detail" id="progressCardsDetail">Вы пока не открывали карточки.</p>
+            <span class="progress-status status-none" id="progressCardsStatus">Ещё не начато</span>
+          </div>
+
+          <div class="progress-card">
+            <h3>Мини-тест</h3>
+            <p class="progress-big muted" id="progressTestScore">—</p>
+            <p class="progress-detail" id="progressTestDetail">Тест ещё не пройден.</p>
+            <span class="progress-status status-none" id="progressTestStatus">Ещё не пройден</span>
+          </div>
+        </div>
+
+        <div class="progress-actions">
+          <button type="button" class="link-btn" id="progressToCardsBtn">Перейти к карточкам</button>
+          <button type="button" class="link-btn" id="progressToTestBtn">Перейти к тесту</button>
+          <button type="button" class="reset-btn" id="resetProgressBtn">Сбросить прогресс</button>
+        </div>
+
+        <p class="save-note" id="saveNote"><strong>Где хранится прогресс:</strong> отметки сохраняются только на этом компьютере и в этом браузере. На другом компьютере или в другом браузере их не будет. Ничего никуда не отправляется.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Страница работает без интернета. Ничего никуда не отправляется.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var cards = [
+        {
+          title: 'Просят провести операцию без документов',
+          situation: 'Клиент хочет перевести деньги или снять сумму, но не приносит документы, которые нужны по правилам банка.',
+          notice: 'Документов нет. Клиент уходит от вопросов или просит «сделать по-простому, как в прошлый раз».',
+          do: 'Вежливо объясните, что без нужных документов операцию провести нельзя. Оформляйте только то, что разрешено правилами банка. Если ситуация вызывает сомнение, сообщите ответственному сотруднику.',
+          dont: 'Не проводите операцию «в виде исключения» и не оформляйте её на неполных или непроверенных данных.'
+        },
+        {
+          title: 'Просят разбить сумму на части',
+          situation: 'Клиент просит разделить один платёж на несколько маленьких переводов или снятий.',
+          notice: 'Большую сумму просят разбить без понятной причины. Клиент говорит: «Так быстрее» или «Так удобнее, не задавайте вопросов».',
+          do: 'Уточните цель и детали операции так, как требует порядок банка. Если поведение выглядит необычно, сообщите ответственному сотруднику по правилам банка.',
+          dont: 'Не подсказывайте, как «обойти» проверку, и не разбивайте операцию только потому, что клиент настаивает.'
+        },
+        {
+          title: 'Клиент торопит и давит',
+          situation: 'Клиент нервничает, торопит сотрудника и просит быстрее провести операцию, не задавая обычных вопросов.',
+          notice: 'Сильное давление, грубость или просьбы «не писать лишнего» и «побыстрее, это срочно».',
+          do: 'Сохраняйте спокойствие и идите по обычному порядку проверки. Если давление и ситуация вызывает сомнение, сообщите ответственному сотруднику.',
+          dont: 'Не поддавайтесь давлению и не пропускайте обычные шаги проверки ради скорости.'
+        },
+        {
+          title: 'Операция не похожа на обычные дела клиента',
+          situation: 'Клиент, который обычно платил за обычные покупки или коммунальные услуги, внезапно просит провести необычно большую или странную операцию.',
+          notice: 'Сумма, получатель или причина платежа не похожи на обычное поведение этого клиента.',
+          do: 'Задайте вопросы, которые предусмотрены правилами банка, и зафиксируйте ответы как положено. При сомнении сообщите ответственному сотруднику.',
+          dont: 'Не игнорируйте странность только потому, что клиент давно обслуживается в банке.'
+        },
+        {
+          title: 'За клиента действует другой человек',
+          situation: 'В банк приходит человек с чужой картой, чужим телефоном или бумагами и пытается действовать за клиента без понятного подтверждения.',
+          notice: 'Нет понятных полномочий. Объяснения путаются, а настоящий клиент не подтверждает действие понятным способом.',
+          do: 'Проверьте документы и право действовать за клиента по правилам банка. Если подтверждения нет, не проводите операцию и сообщите ответственному сотруднику.',
+          dont: 'Не принимайте устные обещания вместо нужного подтверждения и не действуйте «на доверии».'
+        },
+        {
+          title: 'Клиент не может объяснить, откуда деньги',
+          situation: 'При обычных вопросах о происхождении денег или цели операции клиент даёт путаные ответы или вообще отказывается отвечать.',
+          notice: 'Ответы меняются, звучат неясно или клиент злится на обычные вопросы.',
+          do: 'Вежливо уточните информацию, которая нужна по правилам банка. Если ответов нет или они вызывают сомнение, сообщите ответственному сотруднику.',
+          dont: 'Не придумывайте объяснение за клиента и не записывайте догадки как факт.'
+        },
+        {
+          title: 'Перевод на непонятного получателя',
+          situation: 'Клиент просит быстро перевести деньги незнакомому человеку или компании и не может ясно объяснить, за что платит.',
+          notice: 'Получатель непонятен, назначение платежа размытое: «за услуги», «по договорённости», без понятных деталей.',
+          do: 'Уточните назначение и данные по правилам банка. Если картина выглядит подозрительно, сообщите ответственному сотруднику.',
+          dont: 'Не подсказывайте расплывчатую формулировку, лишь бы платёж «прошёл в системе».'
+        },
+        {
+          title: 'Странные или подозрительные документы',
+          situation: 'Клиент показывает документ, который выглядит необычно: с ошибками, пятнами, несовпадающими данными или следами переделки.',
+          notice: 'Имя, даты или фото не совпадают. Документ выглядит не так, как обычно, или вызывает сомнение.',
+          do: 'Остановите обычное оформление и проверьте ситуацию по правилам банка. Сообщите ответственному сотруднику, если есть признаки проблемы.',
+          dont: 'Не пытайтесь самостоятельно «на глаз» решить, настоящий документ или нет, и не продолжайте операцию как обычно.'
+        },
+        {
+          title: 'Деньги пришли и сразу ушли дальше',
+          situation: 'На счёт пришли деньги, и клиент сразу просит перевести их дальше нескольким людям или компаниям без понятной причины.',
+          notice: 'Быстрая цепочка «получил — сразу отправил». Для обычной жизни или бизнеса клиента это выглядит странно.',
+          do: 'Уточните детали по правилам банка. Если операция выглядит необычной, сообщите ответственному сотруднику.',
+          dont: 'Не ускоряйте перевод только потому, что клиент просит сделать всё «прямо сейчас».'
+        },
+        {
+          title: 'Просят оформить всё на другого человека',
+          situation: 'Клиента просят открыть счёт, оформить карту или провести операцию на знакомого, родственника или «подставную» фирму.',
+          notice: 'Человек не понимает, что оформляет, или говорит, что делает это «по просьбе». Настоящий получатель выгоды скрывается.',
+          do: 'Действуйте по правилам банка: оформляйте только при понятных и законных основаниях. При сомнении сообщите ответственному сотруднику.',
+          dont: 'Не помогайте скрыть, кто на самом деле стоит за операцией, и не оформляйте документы «для галочки».'
+        }
+      ];
+
+      var quizQuestions = [
+        {
+          question: 'Клиент просит провести перевод без нужных документов и говорит: «Давайте быстрее, как в прошлый раз». Что правильно сделать?',
+          options: [
+            'Провести операцию, чтобы не задерживать клиента.',
+            'Объяснить, что без нужных документов операцию провести нельзя, и действовать по правилам банка.',
+            'Оформить операцию самому, а документы попросить принести потом.'
+          ],
+          correct: 1,
+          explanation: 'Без нужных документов операцию проводить нельзя. Спокойно объясните это клиенту и действуйте по правилам банка. Если ситуация кажется странной, сообщите ответственному сотруднику.'
+        },
+        {
+          question: 'Клиент просит разбить одну большую сумму на несколько маленьких переводов, но не может понятно объяснить зачем. Как лучше поступить?',
+          options: [
+            'Подсказать, как лучше разбить сумму, чтобы платёж прошёл без лишних вопросов.',
+            'Уточнить детали по правилам банка и при сомнении сообщить ответственному сотруднику.',
+            'Сразу выполнить просьбу клиента, потому что сумма меньше.'
+          ],
+          correct: 1,
+          explanation: 'Делить одну сумму на части по просьбе клиента рискованно — так могут пытаться скрыть настоящую цель. Уточните детали по правилам банка и при сомнении сообщите ответственному сотруднику.'
+        },
+        {
+          question: 'Клиент нервничает, торопит и просит не задавать вопросов. Что делать?',
+          options: [
+            'Пропустить обычные вопросы, чтобы быстрее закончить разговор.',
+            'Сохранять спокойствие, идти по обычному порядку и при сомнении сообщить ответственному сотруднику.',
+            'Попросить клиента самого заполнить всё как угодно, лишь бы быстрее.'
+          ],
+          correct: 1,
+          explanation: 'Спешка и давление — не причина пропускать проверку. Действуйте по обычному порядку. Если что-то вызывает сомнение, сообщите ответственному сотруднику.'
+        },
+        {
+          question: 'В банк пришёл человек с чужой картой и просит снять деньги, но не может понятно подтвердить, что у него есть на это право. Как правильно?',
+          options: [
+            'Не проводить операцию без нужного подтверждения и сообщить ответственному сотруднику по правилам банка.',
+            'Провести операцию, если человек говорит, что это его родственник.',
+            'Выдать деньги, чтобы не спорить.'
+          ],
+          correct: 0,
+          explanation: 'Действовать за другого человека можно только с понятным подтверждением права. Если подтверждения нет, операцию проводить нельзя. Сообщите ответственному сотруднику по правилам банка.'
+        },
+        {
+          question: 'Клиент не может объяснить, откуда деньги, и отвечает путано. Что лучше сделать?',
+          options: [
+            'Придумать понятную формулировку и записать её вместо ответа клиента.',
+            'Вежливо уточнить нужную информацию по правилам банка и при сомнении сообщить ответственному сотруднику.',
+            'Не задавать больше вопросов, чтобы не раздражать клиента.'
+          ],
+          correct: 1,
+          explanation: 'Нельзя придумывать объяснение за клиента или записывать догадки. Нужно спокойно уточнить информацию по правилам банка, а при сомнении сообщить ответственному сотруднику.'
+        },
+        {
+          question: 'На счёт пришли деньги, и клиент сразу просит перевести их дальше нескольким людям без понятной причины. Как поступить?',
+          options: [
+            'Быстро провести перевод, раз клиент так просит.',
+            'Уточнить детали по правилам банка и при сомнении сообщить ответственному сотруднику.',
+            'Посоветовать, как отправить деньги ещё быстрее, чтобы не задерживаться.'
+          ],
+          correct: 1,
+          explanation: 'Когда деньги быстро пришли и сразу уходят дальше без понятной причины, это тревожный знак. Уточните детали по правилам банка и при сомнении сообщите ответственному сотруднику.'
+        }
+      ];
+
+      var STORAGE_KEY = 'fz115_progress_v1';
+
+      function defaultProgress() {
+        return {
+          seenCards: [],
+          lastCard: 0,
+          testLastScore: null,
+          testTotal: quizQuestions.length,
+          testPassed: false
+        };
+      }
+
+      function loadProgress() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultProgress();
+          var data = JSON.parse(raw);
+          if (!data || typeof data !== 'object') return defaultProgress();
+          var p = defaultProgress();
+          if (Array.isArray(data.seenCards)) p.seenCards = data.seenCards.slice(0, cards.length);
+          if (typeof data.lastCard === 'number' && data.lastCard >= 0 && data.lastCard < cards.length) p.lastCard = data.lastCard;
+          if (typeof data.testLastScore === 'number') p.testLastScore = data.testLastScore;
+          if (typeof data.testTotal === 'number') p.testTotal = data.testTotal;
+          if (typeof data.testPassed === 'boolean') p.testPassed = data.testPassed;
+          return p;
+        } catch (e) {
+          return defaultProgress();
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {
+          // Если браузер не даёт сохранить, страница всё равно работает.
+        }
+      }
+
+      var progress = loadProgress();
+      var currentIndex = progress.lastCard || 0;
+
+      var menuButtons = Array.prototype.slice.call(document.querySelectorAll('.menu-card[data-target]'));
+      var panels = {
+        cards: document.getElementById('panel-cards'),
+        test: document.getElementById('panel-test'),
+        progress: document.getElementById('panel-progress')
+      };
+
+      var counterEl = document.getElementById('cardCounter');
+      var titleEl = document.getElementById('cardTitle');
+      var situationEl = document.getElementById('cardSituation');
+      var noticeEl = document.getElementById('cardNotice');
+      var doEl = document.getElementById('cardDo');
+      var dontEl = document.getElementById('cardDont');
+      var navProgressEl = document.getElementById('navProgress');
+      var prevBtn = document.getElementById('prevCardBtn');
+      var nextBtn = document.getElementById('nextCardBtn');
+      var dotsEl = document.getElementById('dots');
+      var startBtn = document.getElementById('startBtn');
+      var cardSeenStatusEl = document.getElementById('cardSeenStatus');
+
+      function seenCount() {
+        var count = 0;
+        for (var i = 0; i < cards.length; i++) {
+          if (progress.seenCards[i]) count += 1;
+        }
+        return count;
+      }
+
+      function showSection(key, shouldScroll) {
+        Object.keys(panels).forEach(function (name) {
+          panels[name].hidden = name !== key;
+        });
+
+        menuButtons.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-target') === key;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        if (key === 'progress') {
+          renderProgressPanel();
+        }
+
+        if (shouldScroll) {
+          var panel = panels[key];
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function renderDots() {
+        dotsEl.innerHTML = '';
+        cards.forEach(function (_, index) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          var cls = 'dot';
+          if (index === currentIndex) cls += ' active';
+          if (progress.seenCards[index]) cls += ' seen';
+          dot.className = cls;
+          var label = 'Перейти к карточке ' + (index + 1);
+          if (progress.seenCards[index]) label += ' (просмотрена)';
+          dot.setAttribute('aria-label', label);
+          dot.setAttribute('aria-pressed', index === currentIndex ? 'true' : 'false');
+          dot.addEventListener('click', function () {
+            renderCard(index);
+          });
+          dotsEl.appendChild(dot);
+        });
+      }
+
+      function renderCard(index, options) {
+        var opts = options || {};
+        currentIndex = index;
+        var card = cards[currentIndex];
+        counterEl.textContent = 'Карточка ' + (currentIndex + 1) + ' из ' + cards.length;
+        titleEl.textContent = card.title;
+        situationEl.textContent = card.situation;
+        noticeEl.textContent = card.notice;
+        doEl.textContent = card.do;
+        dontEl.textContent = card.dont;
+        navProgressEl.textContent = 'Карточка ' + (currentIndex + 1) + ' из ' + cards.length;
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === cards.length - 1;
+        nextBtn.textContent = currentIndex === cards.length - 1 ? 'Это последняя' : 'Дальше →';
+
+        if (!opts.silent) {
+          progress.seenCards[currentIndex] = true;
+          progress.lastCard = currentIndex;
+          saveProgress();
+        }
+
+        var seen = seenCount();
+        if (progress.seenCards[currentIndex]) {
+          cardSeenStatusEl.textContent = 'Просмотрено карточек: ' + seen + ' из ' + cards.length + '. Эта карточка отмечена.';
+          cardSeenStatusEl.className = 'card-seen marked';
+        } else {
+          cardSeenStatusEl.textContent = 'Просмотрено карточек: ' + seen + ' из ' + cards.length + '.';
+          cardSeenStatusEl.className = 'card-seen';
+        }
+
+        renderDots();
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (currentIndex > 0) {
+          renderCard(currentIndex - 1);
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (currentIndex < cards.length - 1) {
+          renderCard(currentIndex + 1);
+        }
+      });
+
+      menuButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showSection(btn.getAttribute('data-target'), true);
+        });
+      });
+
+      startBtn.addEventListener('click', function () {
+        showSection('cards', true);
+        renderCard(currentIndex || 0);
+      });
+
+      /* Quiz */
+      var quizIndex = 0;
+      var quizScore = 0;
+      var selectedOption = null;
+      var answered = false;
+
+      var quizCounterEl = document.getElementById('quizCounter');
+      var quizQuestionEl = document.getElementById('quizQuestion');
+      var quizOptionsEl = document.getElementById('quizOptions');
+      var quizFeedbackEl = document.getElementById('quizFeedback');
+      var quizCheckBtn = document.getElementById('quizCheckBtn');
+      var quizNextBtn = document.getElementById('quizNextBtn');
+      var quizProgressEl = document.getElementById('quizProgress');
+      var quizQuestionArea = document.getElementById('quizQuestionArea');
+      var quizResultArea = document.getElementById('quizResultArea');
+      var resultScoreEl = document.getElementById('resultScore');
+      var resultTotalEl = document.getElementById('resultTotal');
+      var resultTitleEl = document.getElementById('resultTitle');
+      var resultTextEl = document.getElementById('resultText');
+      var quizRestartBtn = document.getElementById('quizRestartBtn');
+      var quizToCardsBtn = document.getElementById('quizToCardsBtn');
+
+      function renderQuestion() {
+        var q = quizQuestions[quizIndex];
+        selectedOption = null;
+        answered = false;
+        quizCounterEl.textContent = 'Вопрос ' + (quizIndex + 1) + ' из ' + quizQuestions.length;
+        quizQuestionEl.textContent = q.question;
+        quizOptionsEl.innerHTML = '';
+        quizFeedbackEl.className = 'quiz-feedback empty';
+        quizFeedbackEl.textContent = '';
+        quizCheckBtn.disabled = true;
+        quizCheckBtn.hidden = false;
+        quizNextBtn.hidden = true;
+        quizProgressEl.textContent = 'Выбрано: пока ничего. Нажмите на вариант ответа.';
+
+        var letters = ['А', 'Б', 'В', 'Г'];
+        q.options.forEach(function (opt, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.setAttribute('data-index', String(i));
+          btn.innerHTML = '<span class="option-letter">' + letters[i] + '</span><span class="option-text"></span>';
+          btn.querySelector('.option-text').textContent = opt;
+          btn.addEventListener('click', function () {
+            if (answered) return;
+            selectedOption = i;
+            Array.prototype.slice.call(quizOptionsEl.querySelectorAll('.option-btn')).forEach(function (b) {
+              b.classList.toggle('selected', Number(b.getAttribute('data-index')) === i);
+            });
+            quizCheckBtn.disabled = false;
+            quizProgressEl.textContent = 'Ответ выбран. Можно нажать «Проверить ответ».';
+          });
+          quizOptionsEl.appendChild(btn);
+        });
+      }
+
+      function showResult() {
+        quizQuestionArea.hidden = true;
+        quizResultArea.hidden = false;
+        resultScoreEl.textContent = String(quizScore);
+        resultTotalEl.textContent = String(quizQuestions.length);
+
+        progress.testLastScore = quizScore;
+        progress.testTotal = quizQuestions.length;
+        progress.testPassed = true;
+        saveProgress();
+        renderProgressPanel();
+
+        if (quizScore === quizQuestions.length) {
+          resultTitleEl.textContent = 'Отлично!';
+          resultTextEl.textContent = 'Вы ответили верно на все вопросы. Карточки усвоены хорошо. Если хотите, можно пройти тест ещё раз для закрепления.';
+        } else if (quizScore >= 4) {
+          resultTitleEl.textContent = 'Хороший результат';
+          resultTextEl.textContent = 'Вы верно ответили на большинство вопросов. Стоит ещё раз посмотреть карточки по темам, где были сомнения.';
+        } else {
+          resultTitleEl.textContent = 'Есть над чем поработать';
+          resultTextEl.textContent = 'Ничего страшного. Вернитесь к карточкам, прочитайте их ещё раз и попробуйте пройти тест снова.';
+        }
+      }
+
+      quizCheckBtn.addEventListener('click', function () {
+        if (selectedOption === null || answered) return;
+        answered = true;
+        var q = quizQuestions[quizIndex];
+        var isCorrect = selectedOption === q.correct;
+        if (isCorrect) quizScore += 1;
+
+        Array.prototype.slice.call(quizOptionsEl.querySelectorAll('.option-btn')).forEach(function (b) {
+          var idx = Number(b.getAttribute('data-index'));
+          b.disabled = true;
+          b.classList.remove('selected');
+          if (idx === q.correct) {
+            b.classList.add('correct');
+          } else if (idx === selectedOption && !isCorrect) {
+            b.classList.add('wrong');
+          }
+        });
+
+        var explanation = q.explanation ? ' ' + q.explanation : '';
+        if (isCorrect) {
+          quizFeedbackEl.className = 'quiz-feedback ok';
+          quizFeedbackEl.textContent = 'Верно.' + explanation;
+        } else {
+          quizFeedbackEl.className = 'quiz-feedback bad';
+          quizFeedbackEl.textContent = 'Не совсем. Правильный ответ отмечен зелёным.' + explanation;
+        }
+
+        quizCheckBtn.hidden = true;
+        quizNextBtn.hidden = false;
+        quizNextBtn.textContent = (quizIndex === quizQuestions.length - 1) ? 'Показать результат' : 'Следующий вопрос';
+        quizProgressEl.textContent = 'Верных ответов сейчас: ' + quizScore + ' из ' + (quizIndex + 1) + '.';
+      });
+
+      quizNextBtn.addEventListener('click', function () {
+        if (!answered) return;
+        if (quizIndex < quizQuestions.length - 1) {
+          quizIndex += 1;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      });
+
+      function restartQuiz() {
+        quizIndex = 0;
+        quizScore = 0;
+        selectedOption = null;
+        answered = false;
+        quizQuestionArea.hidden = false;
+        quizResultArea.hidden = true;
+        renderQuestion();
+      }
+
+      quizRestartBtn.addEventListener('click', restartQuiz);
+      quizToCardsBtn.addEventListener('click', function () {
+        showSection('cards', true);
+      });
+
+      /* Progress panel */
+      var progressCardsCountEl = document.getElementById('progressCardsCount');
+      var progressCardsDetailEl = document.getElementById('progressCardsDetail');
+      var progressCardsStatusEl = document.getElementById('progressCardsStatus');
+      var progressTestScoreEl = document.getElementById('progressTestScore');
+      var progressTestDetailEl = document.getElementById('progressTestDetail');
+      var progressTestStatusEl = document.getElementById('progressTestStatus');
+      var progressToCardsBtn = document.getElementById('progressToCardsBtn');
+      var progressToTestBtn = document.getElementById('progressToTestBtn');
+      var resetProgressBtn = document.getElementById('resetProgressBtn');
+
+      function renderProgressPanel() {
+        var seen = seenCount();
+        progressCardsCountEl.textContent = seen + ' из ' + cards.length;
+
+        if (seen === 0) {
+          progressCardsDetailEl.textContent = 'Вы пока не открывали карточки.';
+          progressCardsStatusEl.textContent = 'Ещё не начато';
+          progressCardsStatusEl.className = 'progress-status status-none';
+        } else if (seen < cards.length) {
+          var nextIndex = Math.min(progress.lastCard + 1, cards.length - 1);
+          var nextNum = nextIndex + 1;
+          progressCardsDetailEl.textContent = 'Вы остановились на карточке ' + (progress.lastCard + 1) + ' из ' + cards.length + '. Можно продолжить с карточки ' + nextNum + '.';
+          progressCardsStatusEl.textContent = 'В процессе';
+          progressCardsStatusEl.className = 'progress-status status-part';
+        } else {
+          progressCardsDetailEl.textContent = 'Все карточки просмотрены. Можно пройти тест или повторить карточки.';
+          progressCardsStatusEl.textContent = 'Просмотрено';
+          progressCardsStatusEl.className = 'progress-status status-done';
+        }
+
+        if (progress.testPassed && typeof progress.testLastScore === 'number') {
+          progressTestScoreEl.textContent = progress.testLastScore + ' из ' + progress.testTotal;
+          progressTestScoreEl.className = 'progress-big';
+          progressTestDetailEl.textContent = 'Последний результат сохранён на этом устройстве.';
+          if (progress.testLastScore === progress.testTotal) {
+            progressTestStatusEl.textContent = 'Отличный результат';
+            progressTestStatusEl.className = 'progress-status status-done';
+          } else if (progress.testLastScore >= 4) {
+            progressTestStatusEl.textContent = 'Тест пройден';
+            progressTestStatusEl.className = 'progress-status status-part';
+          } else {
+            progressTestStatusEl.textContent = 'Стоит повторить';
+            progressTestStatusEl.className = 'progress-status status-part';
+          }
+        } else {
+          progressTestScoreEl.textContent = '—';
+          progressTestScoreEl.className = 'progress-big muted';
+          progressTestDetailEl.textContent = 'Тест ещё не пройден.';
+          progressTestStatusEl.textContent = 'Ещё не пройден';
+          progressTestStatusEl.className = 'progress-status status-none';
+        }
+      }
+
+      progressToCardsBtn.addEventListener('click', function () {
+        showSection('cards', true);
+        renderCard(currentIndex || 0);
+      });
+
+      progressToTestBtn.addEventListener('click', function () {
+        showSection('test', true);
+      });
+
+      resetProgressBtn.addEventListener('click', function () {
+        var ok = window.confirm('Сбросить прогресс? Отметки о карточках и результате теста будут очищены на этом устройстве.');
+        if (!ok) return;
+        progress = defaultProgress();
+        saveProgress();
+        currentIndex = 0;
+        renderCard(0, { silent: true });
+        restartQuiz();
+        renderProgressPanel();
+        showSection('progress', false);
+      });
+
+      renderCard(currentIndex || 0);
+      showSection('cards', false);
+      restartQuiz();
+      renderProgressPanel();
+    })();
+  </script>
+</body>
+</html>
